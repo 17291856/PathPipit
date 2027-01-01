@@ -100,18 +100,10 @@ namespace PathPipit
         {
             var content = (FrameworkElement)view.Content;
             view.UpdateLayout();
-            var bounds = new Rect(0, 0, content.ActualWidth + 40, content.ActualHeight + 29);
-            var visual = new DrawingVisual();
-            using (DrawingContext canvas = visual.RenderOpen())
-            {
-                canvas.DrawRectangle(view.Background, null, bounds);
-                canvas.DrawRectangle(new VisualBrush(content) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left,
-                    AlignmentY = AlignmentY.Top, ViewboxUnits = BrushMappingMode.Absolute,
-                    Viewbox = new Rect(0, 0, content.ActualWidth, content.ActualHeight) }, null,
-                    new Rect(20, 19, content.ActualWidth, content.ActualHeight));
-            }
-            var image = new RenderTargetBitmap((int)bounds.Width * 2, (int)bounds.Height * 2, 192, 192, PixelFormats.Pbgra32);
-            image.Render(visual);
+            System.Windows.Input.Keyboard.ClearFocus();
+            var image = new RenderTargetBitmap((int)content.ActualWidth * 2, (int)content.ActualHeight * 2,
+                                               192, 192, PixelFormats.Pbgra32);
+            image.Render(content);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(image));
             Directory.CreateDirectory(@"bin\screens");
@@ -132,6 +124,9 @@ namespace PathPipit
             File.WriteAllText(settings, "en");
             var app = new Launcher(settings, record);
             Window view = app.View;
+            view.WindowStartupLocation = WindowStartupLocation.Manual;
+            view.Top = 24;
+            view.Left = 24;
             view.Show();
             Pump(120);
             var entry = (TextBox)view.FindName("Input");
@@ -145,10 +140,13 @@ namespace PathPipit
             Pump(60);
             Expect(go.Text == "貼上" && File.ReadAllText(settings) == "zh-TW", "Traditional Chinese preference");
             Capture(view, "zh-TW");
+            app.Receive(@"C:\Projects\Drafts\Q4.txt");
+            app.Confirm(false);
             app.Receive(@"\\example.invalid\share\report.txt");
             toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Pump(120);
             Expect(go.Text == "Connect" && launches == 0, "Language switch preserves network confirmation");
+            Expect(heading.Text.Contains("Connect"), "Previous local lookup cannot replace network confirmation");
             app.Receive("a\nb");
             Expect(entry.Text == "" && heading.Text.Contains("one path"), "Reject multiline paste");
             app.Receive(Path.Combine(folder, "absent", "old.txt"));
