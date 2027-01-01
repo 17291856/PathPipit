@@ -36,7 +36,13 @@ Native paths retain literal percent signs. A filename ending in `#L12` takes pre
 
 ## Privacy
 
+Read the [privacy policy](docs/Privacy.md) for details and support.
+
 PathPipit reads the clipboard on paste. It keeps no path history, runs no background service and sends no analytics. Switching languages saves only `en` or `zh-TW` in `%LOCALAPPDATA%\PathPipit\language.txt`. Remove that file to restore automatic language selection. Windows, network shares, sync providers and applications you launch may process filenames or contents.
+
+## Code signing policy
+
+[Signing status, responsibilities and release checks](docs/Code-signing.md). PathPipit v0.3.0 is unsigned. The application for free code signing is pending.
 
 ## Build and test
 

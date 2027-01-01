@@ -35,6 +35,8 @@
 - 貼上時才讀剪貼簿，沒有路徑歷史、背景服務或使用分析。切換語言只會將 `en` 或 `zh-TW` 寫到 `%LOCALAPPDATA%\PathPipit\language.txt`。刪除此檔即可恢復自動判斷。
 - Windows、網路分享、同步服務及開啟檔案的程式仍可能處理檔名或內容。
 
+詳見[隱私權政策](docs/Privacy.md)與[程式碼簽章政策（Code signing policy）](docs/Code-signing.md)。免費簽章申請正在等候審核，v0.3.0 尚未簽章。
+
 ## 自行建置與驗證
 
 在已安裝 .NET Framework 4.8 以上的 64 位元 Windows 桌面環境，從專案根目錄開啟 PowerShell，執行下列指令。
