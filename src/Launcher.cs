@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Threading;
 using Shape = System.Windows.Shapes.Path;
 
 namespace PathPipit
@@ -331,11 +332,19 @@ namespace PathPipit
         }
 
         // Editing invalidates both the pending Enter and all older worker results.
-        private async void Check(string path)
+        private void Check(string path)
         {
             int mine = revision;
             mode = Mode.Checking;
             Render();
+            // Command-line input can arrive before Application.Run installs the
+            // WPF synchronization context. Start every async lookup on the dispatcher.
+            View.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
+                new Action(() => Lookup(path, mine)));
+        }
+
+        private async void Lookup(string path, int mine)
+        {
             await Task.Delay(70);
             if (mine != revision || closed) return;
             try

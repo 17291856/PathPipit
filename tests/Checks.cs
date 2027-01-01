@@ -192,8 +192,11 @@ namespace PathPipit
                     {
                         Thread.Sleep(100);
                         process.Refresh();
+                        if (process.HasExited) break;
                         if (process.MainWindowTitle.StartsWith("PathPipit")) break;
                     }
+                    Thread.Sleep(500);
+                    process.Refresh();
                     Expect(!process.HasExited && process.MainWindowTitle.StartsWith("PathPipit") &&
                            process.Responding, "Real EXE startup without Python on PATH");
                 }
