@@ -4,6 +4,8 @@
 
 Open the path you copied from a chat, an editor or a Markdown link. Press **Enter** to open the item or **Ctrl + Enter** to select it in File Explorer. If a file has moved, PathPipit offers the closest folder that still exists.
 
+![PathPipit with the paste field, three folder shortcuts and language switch](docs/en.png)
+
 ## Run
 
 1. Download **PathPipit.exe** from [Releases](https://github.com/17291856/PathPipit/releases). Keep it wherever you want.

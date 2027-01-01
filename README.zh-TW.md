@@ -4,6 +4,8 @@
 
 從聊天、編輯器或 Markdown 連結複製一條路徑，貼上後按 **Enter** 開啟，按 **Ctrl + Enter** 在檔案總管選取。檔案搬走了，可以直接回到最近還在的上層資料夾。
 
+![路徑直達的貼上欄、三個常用資料夾和語言切換](docs/zh-TW.png)
+
 ## 開始使用
 
 1. 從 [Releases](https://github.com/17291856/PathPipit/releases) 下載 **PathPipit.exe** 到想放的位置。
